@@ -8,12 +8,14 @@ using ArchUnitNET.xUnit;
 using Ca1063.Sample;
 using Xunit;
 using static ArchUnitNET.Fluent.ArchRuleDefinition;
+using ReflectionAssembly = System.Reflection.Assembly;
+using RuntimeType = System.Type;
 
 namespace Ca1063.ArchitectureTests;
 
 public sealed class DisposablePatternArchitectureTests
 {
-    private static readonly Assembly SampleAssembly = typeof(ArticleBuffer).Assembly;
+    private static readonly ReflectionAssembly SampleAssembly = typeof(ArticleBuffer).Assembly;
 
     private static readonly Architecture Architecture = new ArchLoader()
         .LoadAssemblies(SampleAssembly)
@@ -34,9 +36,9 @@ public sealed class DisposablePatternArchitectureTests
 
     private sealed class Ca1063DisposablePatternCondition : ICondition<Class>
     {
-        private readonly IReadOnlyDictionary<string, Type> _runtimeTypes;
+        private readonly IReadOnlyDictionary<string, RuntimeType> _runtimeTypes;
 
-        public Ca1063DisposablePatternCondition(params Assembly[] assemblies)
+        public Ca1063DisposablePatternCondition(params ReflectionAssembly[] assemblies)
         {
             _runtimeTypes = assemblies
                 .SelectMany(assembly => assembly.GetTypes())
@@ -50,7 +52,7 @@ public sealed class DisposablePatternArchitectureTests
         {
             foreach (Class @class in objects)
             {
-                if (!_runtimeTypes.TryGetValue(@class.FullName, out Type? runtimeType))
+                if (!_runtimeTypes.TryGetValue(@class.FullName, out RuntimeType? runtimeType))
                 {
                     yield return new ConditionResult(
                         @class,
@@ -78,7 +80,7 @@ public sealed class DisposablePatternArchitectureTests
             typeof(GC).GetMethod(nameof(GC.SuppressFinalize), [typeof(object)])
             ?? throw new MissingMethodException(typeof(GC).FullName, nameof(GC.SuppressFinalize));
 
-        public static IEnumerable<string> GetViolations(Type type)
+        public static IEnumerable<string> GetViolations(RuntimeType type)
         {
             if (!typeof(IDisposable).IsAssignableFrom(type))
             {
@@ -147,7 +149,7 @@ public sealed class DisposablePatternArchitectureTests
         }
 
         private static IEnumerable<string> ValidateDisposeMethod(
-            Type type,
+            RuntimeType type,
             MethodInfo dispose,
             MethodInfo? disposeBool)
         {
@@ -187,7 +189,7 @@ public sealed class DisposablePatternArchitectureTests
             }
         }
 
-        private static IEnumerable<string> ValidateDisposeBoolMethod(Type type, MethodInfo disposeBool)
+        private static IEnumerable<string> ValidateDisposeBoolMethod(RuntimeType type, MethodInfo disposeBool)
         {
             ParameterInfo[] parameters = disposeBool.GetParameters();
 
@@ -219,7 +221,7 @@ public sealed class DisposablePatternArchitectureTests
             }
         }
 
-        private static MethodInfo? GetIDisposableImplementation(Type type)
+        private static MethodInfo? GetIDisposableImplementation(RuntimeType type)
         {
             try
             {
@@ -232,7 +234,7 @@ public sealed class DisposablePatternArchitectureTests
             }
         }
 
-        private static MethodInfo? GetDeclaredDispose(Type type)
+        private static MethodInfo? GetDeclaredDispose(RuntimeType type)
         {
             return type
                 .GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
@@ -242,7 +244,7 @@ public sealed class DisposablePatternArchitectureTests
                     method.GetParameters().Length == 0);
         }
 
-        private static MethodInfo? GetDeclaredDisposeBool(Type type)
+        private static MethodInfo? GetDeclaredDisposeBool(RuntimeType type)
         {
             return type
                 .GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
@@ -253,7 +255,7 @@ public sealed class DisposablePatternArchitectureTests
                     parameterType == typeof(bool));
         }
 
-        private static MethodInfo? GetDeclaredFinalizer(Type type)
+        private static MethodInfo? GetDeclaredFinalizer(RuntimeType type)
         {
             return type
                 .GetMethods(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
