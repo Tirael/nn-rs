@@ -1,0 +1,27 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ca1063.Sample", "src\Ca1063.Sample\Ca1063.Sample.csproj", "{47758519-466E-446A-9763-96F5F5C05622}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ca1063.ArchitectureTests", "tests\Ca1063.ArchitectureTests\Ca1063.ArchitectureTests.csproj", "{687F3588-706D-45B5-B3C0-B8741751B2D7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{47758519-466E-446A-9763-96F5F5C05622}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47758519-466E-446A-9763-96F5F5C05622}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47758519-466E-446A-9763-96F5F5C05622}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47758519-466E-446A-9763-96F5F5C05622}.Release|Any CPU.Build.0 = Release|Any CPU
+		{687F3588-706D-45B5-B3C0-B8741751B2D7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{687F3588-706D-45B5-B3C0-B8741751B2D7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{687F3588-706D-45B5-B3C0-B8741751B2D7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{687F3588-706D-45B5-B3C0-B8741751B2D7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
